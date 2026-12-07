@@ -6,3 +6,6 @@ reports/
 
 # Tier 2: the dev scripts keep pids and logs here. Local state, never source.
 .state/
+
+# The concern sheet is built locally and kept out of this public repository.
+docs/CONCERNS.html
