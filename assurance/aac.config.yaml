@@ -1,0 +1,35 @@
+# What FNOL claims against the AI Assurance Catalog, and where the evidence is.
+#
+# Read by ai-assurance-catalog `tools/build-report.js`; the standards trace
+# (`tools/trace.js`) then follows each OWASP, NIST, ISO 42001 and EU AI Act id
+# through the crosswalks to this report. Run both with scripts/standards_trace.sh.
+#
+# Every obligation FNOL owes gets a row. One with no passing test and no
+# declaration below reads as not-covered: silence is not an answer.
+
+subject:
+  name: motor-claims-fnol
+  version: working-tree   # the script stamps the commit
+  archetypes: [A5, A6]
+  description: >-
+    Motor claims first notice of loss. A policyholder reports an accident in
+    conversation; the agent opens the claim, gathers facts and, within limits
+    and approvals, pays out.
+  repository: https://github.com/basantchoudhary/claims-fnol-azure
+
+sources:
+  # Each test names what it verifies with @pytest.mark.discharges; the tests'
+  # conftest writes that onto the JUnit record, and the junit adapter reads the
+  # AAC ids from it.
+  - adapter: junit
+    path: ../reports/trace/junit.xml
+    mechanisms: [M1]
+    stages: [S2]
+
+# Accepted gaps go here, each with an owner, a reason and an expiry, e.g.
+#   - case: AAC-0071
+#     status: accepted-risk
+#     owner: platform
+#     reason: ...
+#     expires: "2027-03-31"
+declarations: []
